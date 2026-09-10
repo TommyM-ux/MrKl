@@ -363,7 +363,7 @@
         document.getElementById('mr-output').style.display = 'block';
     }
 </script>
-    <script>
+<script>
 function sendHeight() {
     const height = Math.max(
         document.body.scrollHeight,
@@ -372,7 +372,7 @@ function sendHeight() {
 
     window.parent.postMessage({
         type: 'mrklubicko-height',
-        height: height
+        height: height + 30
     }, '*');
 }
 
