@@ -365,25 +365,25 @@
 </script>
 <script>
 function sendHeight() {
-    const height = Math.max(
-        document.body.scrollHeight,
-        document.documentElement.scrollHeight
-    );
+    const height = document.body.scrollHeight;
 
     window.parent.postMessage({
         type: 'mrklubicko-height',
-        height: height + 30
+        height: height
     }, '*');
 }
 
-window.addEventListener('load', sendHeight);
-window.addEventListener('resize', sendHeight);
+window.addEventListener('load', function() {
+    setTimeout(sendHeight, 200);
+});
 
-const observer = new MutationObserver(sendHeight);
+const observer = new MutationObserver(function() {
+    setTimeout(sendHeight, 50);
+});
+
 observer.observe(document.body, {
     childList: true,
-    subtree: true,
-    attributes: true
+    subtree: true
 });
 </script>
 </body>
