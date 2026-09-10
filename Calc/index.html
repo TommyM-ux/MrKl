@@ -363,5 +363,28 @@
         document.getElementById('mr-output').style.display = 'block';
     }
 </script>
+    <script>
+function sendHeight() {
+    const height = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+    );
+
+    window.parent.postMessage({
+        type: 'mrklubicko-height',
+        height: height
+    }, '*');
+}
+
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+
+const observer = new MutationObserver(sendHeight);
+observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true
+});
+</script>
 </body>
 </html>
