@@ -1,1 +1,250 @@
+<div id="mk-toeup-v2" class="mk-toe">
+<style>
+#mk-toeup-v2{--ink:#463b34;--muted:#786b61;--sage:#52664f;--sage-bg:#e9eee5;--paper:#fbf9f5;--line:#e4ddd2;--rose:#a26456;--lav:#ede9f2;--white:#fff;max-width:1120px;margin:20px auto;color:var(--ink);font:15px/1.6 "Trebuchet MS",Arial,sans-serif;box-sizing:border-box}
+#mk-toeup-v2 *,#mk-toeup-v2 *::before,#mk-toeup-v2 *::after{box-sizing:border-box}
+#mk-toeup-v2 h1,#mk-toeup-v2 h2,#mk-toeup-v2 h3,#mk-toeup-v2 p{margin:0}
+#mk-toeup-v2 h2,#mk-toeup-v2 h3{line-height:1.28;color:var(--ink)}
+#mk-toeup-v2 a{color:var(--sage);text-decoration:underline;text-underline-offset:3px}
+#mk-toeup-v2 button,#mk-toeup-v2 select,#mk-toeup-v2 input{font:inherit}
+#mk-toeup-v2 .mk-hero{background:linear-gradient(115deg,#f3ede3,#e7ede2);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,43px);margin-bottom:20px}
+#mk-toeup-v2 .mk-eyebrow{font-size:12px;font-weight:bold;letter-spacing:1.6px;color:var(--sage);text-transform:uppercase;margin-bottom:8px}
+#mk-toeup-v2 .mk-hero h2{font:500 clamp(30px,5vw,47px)/1.07 Georgia,serif;margin:0 0 12px;letter-spacing:-.7px}
+#mk-toeup-v2 .mk-hero p{max-width:700px}
+#mk-toeup-v2 .mk-link{display:inline-block;margin-top:12px;font-weight:bold;font-size:13px}
+#mk-toeup-v2 .mk-grid{display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);gap:16px;align-items:start}
+#mk-toeup-v2 .mk-card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:22px;min-width:0}
+#mk-toeup-v2 .mk-card h3{font-size:20px;margin-bottom:14px}
+#mk-toeup-v2 .mk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#mk-toeup-v2 .mk-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+#mk-toeup-v2 .mk-field label{font-size:13px;font-weight:bold}
+#mk-toeup-v2 .mk-wide{grid-column:1/-1}
+#mk-toeup-v2 select,#mk-toeup-v2 input[type=number]{width:100%;height:44px;background:var(--paper);border:1px solid #d5ccbf;border-radius:8px;color:var(--ink);padding:8px 10px;min-width:0}
+#mk-toeup-v2 select:focus,#mk-toeup-v2 input:focus,#mk-toeup-v2 button:focus-visible,#mk-toeup-v2 summary:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+#mk-toeup-v2 .mk-help{font-size:12px;color:var(--muted);line-height:1.5}
+#mk-toeup-v2 .mk-gauge{background:var(--paper);padding:11px 13px;border-radius:8px;margin-top:15px;color:var(--muted);font-size:13px}
+#mk-toeup-v2 .mk-gauge strong{color:var(--ink)}
+#mk-toeup-v2 .mk-result{background:var(--paper)}
+#mk-toeup-v2 .mk-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mk-toeup-v2 .mk-kpi{padding:14px;background:#fff;border:1px solid var(--line);border-radius:11px;min-width:0}
+#mk-toeup-v2 .mk-kpi:first-child{background:var(--sage-bg);border-color:#d6e0d1}
+#mk-toeup-v2 .mk-kpi span{display:block;color:var(--muted);font-size:12px;line-height:1.25}
+#mk-toeup-v2 .mk-kpi strong{display:block;font:normal 30px/1.15 Georgia,serif;margin:6px 0 3px;color:var(--sage);white-space:nowrap}
+#mk-toeup-v2 .mk-kpi small{display:block;font-size:12px;line-height:1.3}
+#mk-toeup-v2 .mk-scale{margin-top:19px}
+#mk-toeup-v2 .mk-scale-title{font-size:13px;font-weight:bold;margin-bottom:8px}
+#mk-toeup-v2 .mk-bar{display:flex;min-height:22px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+#mk-toeup-v2 .mk-seg{min-width:0;white-space:nowrap}
+#mk-toeup-v2 .mk-seg.toe{background:#cbb3a1}
+#mk-toeup-v2 .mk-seg.foot{background:#99af94}
+#mk-toeup-v2 .mk-seg.gusset{background:#d7c5df}
+#mk-toeup-v2 .mk-seg.heel{background:#dfb3a5}
+#mk-toeup-v2 .mk-legend{display:flex;gap:5px 13px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0 0}
+#mk-toeup-v2 .mk-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+#mk-toeup-v2 .mk-note{margin-top:14px;font-size:13px;padding:10px 12px;border-left:3px solid #9cad93;background:#edf1e8;border-radius:3px 8px 8px 3px}
+#mk-toeup-v2 .mk-warning{background:#faeee6;border-left-color:#b56e50;color:#713d28}
+#mk-toeup-v2 .mk-sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:27px 0 12px}
+#mk-toeup-v2 .mk-sectionhead h3{font:normal 27px/1.2 Georgia,serif}
+#mk-toeup-v2 .mk-actions{display:flex;gap:8px;flex-wrap:wrap}
+#mk-toeup-v2 button{border:1px solid var(--sage);color:var(--sage);background:white;border-radius:8px;padding:9px 13px;cursor:pointer;font-size:13px;font-weight:bold}
+#mk-toeup-v2 button:hover{background:#e8eee4}
+#mk-toeup-v2 .mk-primary{color:white;background:var(--sage)}
+#mk-toeup-v2 .mk-primary:hover{background:#40533e}
+#mk-toeup-v2 .mk-step{border:1px solid var(--line);border-radius:13px;background:white;padding:19px 21px;margin:10px 0}
+#mk-toeup-v2 .mk-step-title{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+#mk-toeup-v2 .mk-num{background:var(--sage-bg);color:var(--sage);border-radius:50%;width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;font-weight:bold}
+#mk-toeup-v2 .mk-step h3{font-size:19px;margin:3px 0 2px}
+#mk-toeup-v2 .mk-step-sub{font-size:13px;color:var(--muted)}
+#mk-toeup-v2 .mk-step p{margin:8px 0}
+#mk-toeup-v2 .mk-step ul,#mk-toeup-v2 .mk-step ol{margin:8px 0 8px 22px;padding:0}
+#mk-toeup-v2 .mk-step li{margin:4px 0}
+#mk-toeup-v2 .mk-step strong{color:var(--sage)}
+#mk-toeup-v2 .mk-table-wrap{overflow-x:auto;margin:11px 0;border-radius:8px;border:1px solid var(--line)}
+#mk-toeup-v2 table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;background:#fff;margin:0}
+#mk-toeup-v2 th,#mk-toeup-v2 td{padding:8px 11px;border-bottom:1px solid var(--line);white-space:normal;vertical-align:top}
+#mk-toeup-v2 th{background:var(--sage-bg);color:var(--sage);font-weight:bold}
+#mk-toeup-v2 tbody tr:last-child td{border-bottom:0}
+#mk-toeup-v2 details{margin:11px 0 2px}
+#mk-toeup-v2 summary{cursor:pointer;color:var(--sage);font-weight:bold}
+#mk-toeup-v2 .mk-three{display:flex;gap:4px;max-width:420px;margin:12px 0}
+#mk-toeup-v2 .mk-three div{background:#eee5df;border-radius:6px;text-align:center;padding:9px 3px;line-height:1.2;flex:1}
+#mk-toeup-v2 .mk-three div:nth-child(2){background:var(--sage-bg)}
+#mk-toeup-v2 .mk-three b{display:block;font-size:20px;color:var(--ink)}
+#mk-toeup-v2 .mk-three span{font-size:12px}
+#mk-toeup-v2 .mk-footer{padding:17px 0 0;color:var(--muted);font-size:13px}
+#mk-toeup-v2 .mk-footer p{margin:6px 0}
+#mk-toeup-v2 [hidden]{display:none!important}
+@media(max-width:740px){#mk-toeup-v2 .mk-grid{grid-template-columns:1fr}#mk-toeup-v2 .mk-card{padding:17px}#mk-toeup-v2 .mk-step{padding:16px}#mk-toeup-v2 .mk-kpi strong{font-size:27px}}
+@media(max-width:360px){#mk-toeup-v2 .mk-form{grid-template-columns:1fr}#mk-toeup-v2 .mk-kpis{gap:6px}#mk-toeup-v2 .mk-kpi{padding:10px}}
+</style>
+<header class="mk-hero">
+<div class="mk-eyebrow">Mistr Klubíčko · Pletařský rádce</div>
+<h2>Ponožky od špičky</h2>
+<p>Začněte od prstů a pleťte až k lemu. Vyberte velikost, sílu příze a typ paty – kalkulačka vám sestaví návod krok za krokem, včetně rozpisu přidávání ok.</p>
+<a class="mk-link" href="https://www.mrklubicko.cz/tabulka-pleteni-ponozek">← Ponožky pletené od lemu</a>
+</header>
+<div class="mk-grid">
+<section class="mk-card">
+<h3>Vaše ponožka</h3>
+<div class="mk-form">
+<div class="mk-field"><label for="mk-tu-ply">Síla ponožkové příze</label><select id="mk-tu-ply"><option value="4">4ply · tenká</option><option value="6">6ply · střední</option><option value="8">8ply · silnější</option></select></div>
+<div class="mk-field"><label for="mk-tu-size">Velikost obuvi (EU)</label><select id="mk-tu-size"></select></div>
+<div class="mk-field mk-wide"><label for="mk-tu-heel">Typ paty</label><select id="mk-tu-heel"><option value="boom">Bumerangová – bez klínu</option><option value="classic">Klasická – s klínem a stěnou</option></select><span id="mk-tu-heelinfo" class="mk-help"></span></div>
+<div class="mk-field mk-wide"><label for="mk-tu-needle">Jehlice</label><select id="mk-tu-needle"><option value="trio">addiCraSyTrio / 3 pružné jehlice</option><option value="loop">Dlouhá kruhová · Magic Loop</option><option value="dpn">5 ponožkových jehlic</option><option value="short">Krátká kruhová · addiSockwonder</option></select></div>
+<div class="mk-field"><label for="mk-tu-length">Cílová délka chodidla (cm)</label><input id="mk-tu-length" type="number" step="0.5" min="10" max="40"><span class="mk-help">Délka hotové ponožky, od špičky k patě. Lze upravit podle zkoušení.</span></div>
+<div class="mk-field"><label for="mk-tu-leg">Výška nad patou (cm)</label><input id="mk-tu-leg" type="number" step="1" min="2" max="45" value="15"><span class="mk-help">Včetně pružného lemu.</span></div>
+<div class="mk-field mk-wide" id="mk-tu-extra-wrap" hidden><label for="mk-tu-extra">Klín – přizpůsobení nártu</label><select id="mk-tu-extra"><option value="-2">Nižší nárt · o 2 přidávací kola méně</option><option value="0" selected>Standardní nárt</option><option value="2">Vyšší nárt · o 2 přidávací kola více</option></select><span class="mk-help">Změní počet ok klínu i okamžik, kdy s ním začít.</span></div>
+</div>
+<div class="mk-gauge" style="background:#edf1e8;color:#354732">
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px"><input type="checkbox" id="mk-tu-custom" style="width:19px;height:19px;accent-color:#52664f"><b>Upravit podle mého vzorku</b></label>
+<div id="mk-tu-fields" hidden style="margin-top:10px">
+<p>Vypraný a usušený vzorek pletený do kruhu položte volně na stůl. Uprostřed změřte 10 cm na šířku i na výšku.</p>
+<div class="mk-form" style="margin:10px 0">
+<div class="mk-field"><label for="mk-tu-st">Ok na 10 cm</label><input id="mk-tu-st" type="number" step="0.5" inputmode="decimal"></div>
+<div class="mk-field"><label for="mk-tu-rw">Řad na 10 cm</label><input id="mk-tu-rw" type="number" step="0.5" inputmode="decimal"></div></div>
+<p id="mk-tu-range"></p></div></div>
+<div class="mk-field" style="margin-top:14px"><label for="mk-tu-cast">Nahození špičky</label><select id="mk-tu-cast"><option value="turkish">Turecké nahození</option><option value="judy">Judy’s Magic Cast On</option></select></div>
+<div class="mk-gauge" id="mk-tu-gauge"></div>
+</section>
+<section class="mk-card mk-result" aria-live="polite">
+<h3>Výsledek výpočtu</h3>
+<div id="mk-tu-summary"></div>
+</section>
+</div>
+<div class="mk-sectionhead"><h3>Váš návod krok za krokem</h3><div class="mk-actions"><button type="button" class="mk-primary" id="mk-tu-print">Vytisknout návod</button><button type="button" id="mk-tu-copy">Kopírovat text</button></div></div>
+<div class="mk-help" id="mk-tu-status" role="status"></div>
+<div id="mk-tu-plan"></div>
+<div class="mk-footer">
+<p><strong>Technické podklady:</strong> velikostní údaje pro standardní vzorky a rozměry paty podle <a href="https://addi.de/en/story/knit-toe-up-classic-heel/" target="_blank" rel="noopener">addi – klasická pata</a> a <a href="https://addi.de/en/story/knit-toe-up-boomerang-heel/" target="_blank" rel="noopener">addi – bumerangová pata</a>; vlastní konzistentní rozpis přidávání páskové špičky. Korekce vzorku je vlastní orientační přepočet Mistra Klubíčka pro hladký úplet v rozmezí ±10 % od vzorku addi. Šířka vychází z velikosti obuvi. U vzorů s odlišnou pružností výsledek ověřte zkoušením.</p>
+<p><a href="https://addi.de/en/story/knit-toe-up-socks-trio/" target="_blank" rel="noopener">Podrobný postup a videa addi (EN/DE)</a> · <a href="https://www.mrklubicko.cz/ponozkove-prize">Ponožkové příze</a> · <a href="https://www.mrklubicko.cz/radce">Pletařský rádce</a></p>
+</div>
+<script>
+(function(){
+"use strict";
+var root=document.getElementById("mk-toeup-v2");if(!root)return;
+var $=function(id){return root.querySelector("#mk-tu-"+id)};
+var sizes=Array.from({length:14},function(_,i){return (22+i*2)+"/"+(23+i*2)});
+var lengths=[14.5,16,17.5,18.5,20,21.5,22.5,24,25.5,26.5,28,29.5,30.5,31];
+var boom=[11,12,13.5,14.5,16,17,18,19,20.5,21,22.5,24,25,26];
+var data={
+4:{s:30,r:42,meters:"cca 400–420 m / 100 g",n:[40,44,48,48,52,52,56,56,60,60,64,68,72,76],classic:[8.5,9.5,10,11.5,12,13.5,14,15,16,17,17.5,19,19.5,20],gus:[8,9,10,10,11,11,12,12,13,13,14,14,15,16],short:[4,4,5,5,5,5,6,6,6,6,7,7,7,8]},
+6:{s:22,r:30,meters:"cca 380 m / 150 g",n:[32,36,36,40,40,44,44,48,48,52,52,56,56,60],classic:[10,10.5,11.5,12,12.5,13.5,14,15,15.5,16.5,17,18.5,19,19.5],gus:[5,6,7,7,8,8,9,9,10,10,11,11,12,13],short:[2,3,3,4,4,4,4,5,5,5,6,6,6,6]},
+8:{s:20,r:28,meters:"cca 300 m / 150 g",n:[28,32,32,36,36,40,40,44,44,48,48,52,52,56],classic:[10.5,11,11.5,12.5,13,13.5,14,14.5,15,16,16.5,18,18.5,19],gus:[3,4,5,5,6,6,7,7,8,8,9,9,10,11],short:[2,2,3,3,3,3,4,4,4,4,5,5,5,5]}};
+function toePlan(n,ply){
+ var increases=(n-8)/4, tail;
+ if(ply===4)tail=increases>=12?[3,2,1]:[3,1,0];
+ else tail=increases>=9?[4,1,0]:increases>=7?[3,1,0]:[2,0,0];
+ var counts=[increases-tail.reduce(function(a,b){return a+b},0)].concat(tail);
+ var rows=[{round:1,inc:false,n:8}], groups=[], stitch=8, round=1;
+ counts.forEach(function(times,index){
+  if(!times)return;
+  var from=round+1, interval=index+1;
+  for(var k=0;k<times;k++){
+   for(var j=1;j<interval;j++)rows.push({round:++round,inc:false,n:stitch});
+   stitch+=4;rows.push({round:++round,inc:true,n:stitch});
+  }
+  groups.push({interval:interval,times:times,from:from,to:round,n:stitch});
+ });
+ return {rows:rows,groups:groups,rounds:round};
+}
+function model(ply,i,heel,foot,leg,extra,st,rw){
+ var d=data[ply],base=d.n[i],n=4*Math.round(base*st/d.s/4),h=n/2,side=Math.round(h/3),mid=h-2*side,t=toePlan(n,ply),toe=t.rounds*10/rw;
+ var classic=heel==="classic",g=classic?Math.max(1,Math.round(d.gus[i]*rw/d.r)+extra):0,deltaG=classic?g-d.gus[i]:0;
+ var oldSide=Math.round(base/6),short=Math.max(1,Math.round(d.short[i]*n/base));
+ var turn=classic?foot-(lengths[i]-d.classic[i]-20*d.gus[i]/d.r)*short/d.short[i]*d.r/rw:foot-(lengths[i]-boom[i])*side/oldSide*d.r/rw;
+ var start=turn-g*20/rw;
+ return {d:d,n:n,h:h,side:side,mid:mid,t:t,toe:toe,classic:classic,g:g,start:start,turn:turn,foot:foot,leg:leg,extra:deltaG,short:short,legRows:Math.round(leg*rw/10)};
+}
+var nf=new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:1});
+function f(n){return nf.format(n)}
+function length(n){return f(n)+" cm"}
+function x(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function step(n,title,sub,body){return '<section class="mk-step"><div class="mk-step-title"><span class="mk-num">'+n+'</span><div><h3>'+title+'</h3><div class="mk-step-sub">'+sub+'</div></div></div>'+body+'</section>'}
+function kpi(label,value,detail){return '<div class="mk-kpi"><span>'+label+'</span><strong>'+value+'</strong><small>'+detail+'</small></div>'}
+function resetLength(){var i=Number($("size").value);$("length").value=lengths[i];}
+sizes.forEach(function(s,i){var o=document.createElement("option");o.value=i;o.textContent=s;$("size").appendChild(o)});
+$("size").value=8;resetLength();
+function preset(){var d=data[$("ply").value];$("st").value=d.s;$("rw").value=d.r;}
+preset();
+function render(){
+ var ply=Number($("ply").value),i=Number($("size").value),heel=$("heel").value,needle=$("needle").value,foot=$("length").valueAsNumber,leg=$("leg").valueAsNumber,extra=Number($("extra").value),d=data[ply];
+ $("extra-wrap").hidden=heel!=="classic";
+ $("heelinfo").textContent=heel==="boom"?"Pro nižší až běžný nárt; tvaruje se zkrácenými řadami.":"Více místa v nártu; přidají se oka klínu a postupně se opět spletnou.";
+ var active=$("custom").checked,st=active?$("st").valueAsNumber:d.s,rw=active?$("rw").valueAsNumber:d.r;
+ $("fields").hidden=!active;
+ var bounds=[Math.ceil(d.s*1.8)/2,Math.floor(d.s*2.2)/2,Math.ceil(d.r*1.8)/2,Math.floor(d.r*2.2)/2];
+ ["st","rw"].forEach(function(k,j){$(k).min=bounds[2*j];$(k).max=bounds[2*j+1]});
+ var range=f(bounds[0])+"–"+f(bounds[1])+" ok a "+f(bounds[2])+"–"+f(bounds[3])+" řad";
+ $("range").textContent="Pro "+ply+"ply lze zadat "+range+" po půlkách. Při změně síly příze se načte nový výchozí vzorek.";
+ $("gauge").innerHTML="<strong>Vzorek addi · "+d.s+" ok × "+d.r+" řad na 10 × 10 cm</strong><br>"+d.meters+" · délka podle tabulky "+length(lengths[i]);
+ $("status").textContent="";
+ if(active&&(!Number.isFinite(st)||!Number.isFinite(rw)||st<bounds[0]||st>bounds[1]||rw<bounds[2]||rw>bounds[3]||!Number.isInteger(2*st)||!Number.isInteger(2*rw))){
+ $("summary").innerHTML='<p class="mk-note mk-warning">Pro drobnou korekci zadejte '+range+' po půlkách. Při větší odchylce zkuste jinou sílu jehlic a vzorek znovu přeměřte.</p>';
+ $("plan").innerHTML="";$("print").disabled=$("copy").disabled=true;return;}
+ if(!Number.isFinite(foot)||foot<10||foot>40||!Number.isFinite(leg)||leg<2||leg>45){
+  $("summary").innerHTML='<p class="mk-note mk-warning">Zadejte platnou délku chodidla (10–40 cm) a výšku nad patou (2–45 cm).</p>';
+  $("plan").innerHTML="";$("print").disabled=$("copy").disabled=true;return;
+ }
+ var m=model(ply,i,heel,foot,leg,extra,st,rw);
+ if(active)$("gauge").innerHTML+="<br><strong>Váš vzorek · "+f(st)+" ok × "+f(rw)+" řad</strong><br>Počet ok po špičce se zaokrouhluje na násobek čtyř. Cílem je zachovat tabulkový obvod ponožky.";
+
+ if(m.start<m.toe||m.turn>=foot){
+  $("summary").innerHTML='<p class="mk-note mk-warning">Při této kombinaci vychází začátek paty příliš brzy. Zkontrolujte délku chodidla, velikost, přízi nebo volbu klínu.</p>';
+  $("plan").innerHTML="";$("print").disabled=$("copy").disabled=true;return;
+ }
+ $("print").disabled=$("copy").disabled=false;
+ var label=m.classic?"Začít klín":"Začít patu";
+ var segs=[{name:"Špička",color:"#cbb3a1",cls:"toe",v:m.toe},{name:"Chodidlo",color:"#99af94",cls:"foot",v:m.start-m.toe}];
+ if(m.classic)segs.push({name:"Klín",color:"#d7c5df",cls:"gusset",v:m.turn-m.start});
+ segs.push({name:"Pata (rezerva)",color:"#dfb3a5",cls:"heel",v:foot-m.turn});
+ var distribution=needle==="dpn"?m.n/4+" ok na každé ze 4 jehlic":needle==="short"?"2 poloviny po "+m.h+" ok":m.h+" + "+m.h+" ok";
+ var bar=segs.map(function(s){return '<div class="mk-seg '+s.cls+'" title="'+s.name+': '+length(s.v)+'" style="width:'+100*s.v/foot+'%"></div>'}).join("");
+ var legend=segs.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+s.name+'</span>'}).join("");
+ $("summary").innerHTML='<div class="mk-kpis">'+kpi("Celkem po špičce",m.n+" ok",distribution)+kpi(label,length(m.start),"měřeno od úplné špičky")+kpi("Hotové chodidlo",length(foot),"cílová délka")+kpi(m.classic?"Po přidání klínu":"Pata",m.classic?(m.n+2*m.g)+" ok":m.h+" ok",m.classic?"+"+m.g+" ok na každé straně":m.side+" / "+m.mid+" / "+m.side+" ok")+'</div><div class="mk-scale"><div class="mk-scale-title">Přibližné rozložení chodidla · '+length(foot)+'</div><div class="mk-bar" aria-hidden="true">'+bar+'</div><div class="mk-legend">'+legend+'</div></div><div class="mk-note">Délky jsou vodítko. Ponožku průběžně zkoušejte, zvlášť před začátkem paty.</div>';
+ if(active)$("summary").innerHTML+='<div class="mk-note"><b>Po korekci · '+d.n[i]+' → '+m.n+' ok</b><br>Obvod volně položené ponožky vychází na '+length(10*m.n/st)+' oproti tabulkovým '+length(10*d.n[i]/d.s)+'. Začátek '+(m.classic?'klínu':'paty')+' je odhad podle počtu řad a tvarování paty. Délku vždy ověřte přeměřením.</div>';
+ if(Math.abs(foot-lengths[i])>2)$("summary").innerHTML+='<div class="mk-note mk-warning">Délka je výrazně jiná než velikostní předvolba. Zkontrolujte i obvod a počet ok.</div>';
+ var nd={
+ trio:"Na dvě pružné jehlice nahoďte po 4 okách; třetí jehlicí pleťte. Poloviny označte A (budoucí chodidlo a pata) a B (nárt).",
+ loop:"Na obě špičky dlouhé kruhové jehlice nahoďte po 4 okách a vytáhněte lanko mezi poloviny A (chodidlo) a B (nárt).",
+ dpn:"Nahoďte po 4 okách na dvě jehlice; po prvním kole můžete každou polovinu rozdělit na dvě jehlice. Polovina A = chodidlo, B = nárt.",
+ short:"Pro malý průměr špičky začněte na dvou pomocných jehlicích nebo dlouhé kruhové jehlici. Na krátkou kruhovou přejděte, až to obvod dovolí. Značkovačem oddělte poloviny A (chodidlo) a B (nárt)."
+ }[needle];
+ var gRows=m.t.groups.map(function(g){return '<tr><td>'+(g.from===g.to?g.from:g.from+"–"+g.to)+'</td><td>'+g.times+'×</td><td>'+ (g.interval===1?"přidat v každém kole":(g.interval-1)+" hladce, potom přidat")+'</td><td><strong>'+g.n+' ok</strong></td></tr>'}).join("");
+ var rowList=m.t.rows.map(function(r){return '<tr><td>'+r.round+'</td><td>'+(r.inc?"+4 oka":"hladce")+'</td><td>'+r.n+'</td></tr>'}).join("");
+ var html=step(1,"Nahodit špičku","8 ok celkem · 4 + 4","<p>"+nd+" Použijte oboustranné neviditelné nahození, například Judy’s Magic Cast On.</p><p><strong>1. kolo:</strong> upleťte všech 8 ok hladce. Dbejte na správné natočení ok; jsou-li některá oka nasazena opačně, upleťte je za zadní nit. Práce se nesmí překroutit.</p><p><a href='https://addi.de/en/story/knit-toe-up-classic-roundet-toe/' target='_blank' rel='noopener'>Video a ukázka nahození u addi</a></p>");
+ if($("cast").value==="turkish"){
+ var setup={trio:"Přiložte dvě pružné jehlice k sobě. Třetí jehlicí budete plést.",loop:"Přiložte k sobě obě špičky dlouhé kruhové jehlice. Při pletení první poloviny stáhněte spodní oka na lanko.",dpn:"Začněte na dvou ponožkových jehlicích a třetí pleťte. Po prvním kole můžete každou polovinu rozdělit na dvě jehlice.",short:"Špičku začněte na dvou pomocných jehlicích. Na krátkou kruhovou přejděte, až to obvod dovolí."}[needle];
+ html=step(1,"Turecké nahození","4 ovinutí · 4 + 4 oka","<p>"+setup+"</p><ol><li>Na spodní jehlici udělejte volnou pomocnou smyčku. Nechte konec příze na zapošití. Obě špičky míří doprava.</li><li>Pracovní přízí oviňte obě jehlice společně <strong>4×</strong>. Ovinutí položte vedle sebe, neutahujte je. Pomocnou smyčku do počtu nezahrnujte.</li><li><strong>1. kolo</strong> začněte upletením čtyř smyček na horní jehlici hladce. Otočte práci tak, aby se spodní jehlice dostala nahoru a špičky znovu mířily doprava. Upleťte zbývající čtyři smyčky bez překroucení.</li><li>Jakmile dojdete k pomocné smyčce, <strong>sundejte ji bez upletení a rozvažte</strong>. Po prvním kole máte přesně 8 ok. Volný konec později zapošijte po rubu do strany bez uzlíku.</li></ol><p>První polovinu označte A (chodidlo), druhou B (nárt). Pokračujte rovnou druhým kolem.</p><a href='https://www.youtube.com/watch?v=7qfDqMPB4qI' target='_blank' rel='noopener'>Videoukázka tureckého nahození · Lucinda Makes</a>");
+ }
+ html+=step(2,"Pásková špička","Z 8 na "+m.n+" ok · "+m.t.rounds+" kol včetně prvního kola",'<p>V přidávacím kole udělejte na <strong>každé polovině</strong> jedno nové oko po prvním a před posledním okem (například zvednutím příčné nitě a upletením překrouceně). Celé kolo se tak zvětší o 4 oka; v ostatních kolech pleťte hladce.</p><div class="mk-table-wrap"><table><thead><tr><th>Kola</th><th>Opakování</th><th>Postup</th><th>Ok po skupině</th></tr></thead><tbody>'+gRows+'</tbody></table></div><details><summary>Rozpis každého jednotlivého kola špičky</summary><div class="mk-table-wrap"><table><thead><tr><th>Kolo</th><th>Práce</th><th>Ok celkem</th></tr></thead><tbody>'+rowList+'</tbody></table></div></details><p>Špička vychází přibližně na <strong>'+length(m.toe)+'</strong>. Nyní máte '+m.h+' ok na každé polovině. Zkuste, zda její šířka odpovídá prstům.</p>');
+ html+=step(3,"Chodidlo",m.n+" ok · "+length(m.start)+" od špičky","<p>Pokračujte v kruhu bez přidávání až do chvíle, kdy celá rozpletená ponožka od samotné špičky měří <strong>"+length(m.start)+"</strong>. Po dokončení špičky je to přibližně dalších "+length(m.start-m.toe)+" (asi "+Math.round((m.start-m.toe)*rw/10)+" kol).</p><p>Chodidlo a patu pleťte hladce. Vzor na nártu je možný, ale může změnit pružnost a hustotu úpletu.</p>");
+ if(m.classic){
+  html+=step(4,"Klín pro nárt","+"+m.g+" ok na každém boku chodidla","<p>Přidávejte pouze na polovině A. V prvním kole po prvním oku a před posledním okem vytvořte vždy 1 nové oko. Polovinu B upleťte bez přidávání. Druhé kolo upleťte bez změny.</p><p>Tato dvě kola opakujte <strong>"+m.g+"×</strong> (celkem "+2*m.g+" kol). Na patové polovině nyní máte "+(m.h+2*m.g)+" ok a na nártu "+m.h+" ok. Celkový počet je <strong>"+(m.n+2*m.g)+" ok</strong>. Délka k začátku zkrácených řad bude přibližně "+length(m.turn)+".</p><p>Označte původních "+m.h+" středových ok; po obou jejich stranách je "+m.g+" nových ok klínu.</p>");
+  html+=step(5,"Klasická pata se stěnou","Zkrácené řady a postupné splétání klínu","<p>Nyní pleťte tam a zpět přes patovou polovinu. Nárt nechte odpočívat. Dvojité oko (DO) vzniká po otočení: přízi před práci, první oko sejmout obrace a přízi pevně přetáhnout dozadu přes jehlici, aby vystoupily obě nožky oka. Při dalším pletení se obě části splétají jako jedno oko.</p><ol><li>Líc: přes oka prvního klínu pokračujte hladce až k poslednímu původnímu oku paty; do protějšího klínu nepleťte. Otočte.</li><li>Rub: vytvořte DO, obrace až k poslednímu původnímu oku paty na protější straně, bez ok klínu. Otočte.</li><li>Líc: DO, hladce k oku těsně před posledním DO, otočte.</li><li>Rub: DO, obrace k oku těsně před posledním DO, otočte.</li></ol><p>Řady 3 a 4 opakujte podle tabulkového návrhu <strong>"+m.short+"×</strong>. Potom začněte plést stěnu paty: v každé lícové řadě spleťte poslední oko paty s prvním okem klínu za ním (hladce za zadní nit); v rubové řadě totéž obrace na opačné straně. Na začátku rubové řady první oko sejměte. Všechna DO pleťte jako jedno oko.</p><p>Pokračujte po obou stranách, dokud zbývá na každé straně právě 1 oko klínu. V následujícím kole spleťte obě zbývající oka klínu se sousedními oky paty (jedno před přechodem na nárt, druhé po nártu). Znovu pleťte v kruhu na <strong>"+m.n+" okách</strong>.</p><div class='mk-note'>Přesný pohyb při obracení a napojení klínu dobře ukazuje <a href='https://addi.de/en/story/knit-toe-up-classic-heel/' target='_blank' rel='noopener'>video addi – klasická pata Toe-Up</a>.</div>");
+ }else{
+  html+=step(4,"Bumerangová pata",m.h+" ok paty · "+m.side+" / "+m.mid+" / "+m.side+" ok",'<div class="mk-three"><div><b>'+m.side+'</b><span>levý kraj</span></div><div><b>'+m.mid+'</b><span>střed</span></div><div><b>'+m.side+'</b><span>pravý kraj</span></div></div><p>Pata se plete pouze na polovině A; nárt zatím nechte odpočívat. Dvojité oko (DO) vytvořte po otočení: přízi před práci, první oko sejmout obrace a napnout přízi přes jehlici směrem dozadu, aby se ukázaly obě nožky. DO započítejte jako jediné oko.</p><p><strong>První polovina – zkracování:</strong> upleťte patu hladce, otočte. DO, zbytek řady obrace, otočte. Potom střídavě v líci a rubu vytvořte na začátku DO a pleťte až těsně před předchozí DO. Pokračujte, dokud na každém kraji není '+m.side+' dvojitých ok a uprostřed '+m.mid+' obyčejných ok.</p><p><strong>Mezikola:</strong> upleťte 2 celá kola přes patu i nárt; dvojitá oka spleťte za obě nožky jako jednotlivá oka.</p><p><strong>Druhá polovina – prodlužování:</strong> od začátku patové poloviny upleťte hladce levý kraj, střed a ještě první oko pravého kraje, otočte. Vytvořte DO, obrace přes střed a ještě první oko levého kraje, otočte. V každé následující řadě začněte DO, dojděte k protějšímu DO, upleťte je jako jedno a přidejte do řady další krajní oko. Tak zapojíte zpět oba kraje.</p><p>Jakmile jste dosáhli vnějších ok paty, přejděte opět do kruhového pletení a zbývající DO upleťte jako jedno. Celkem stále <strong>'+m.n+' ok</strong>.</p><p><a href="https://addi.de/en/story/knit-toe-up-boomerang-heel/" target="_blank" rel="noopener">Obrázkový postup a video addi – bumerangová pata</a></p>');
+ }
+ var cuff=Math.min(4,Math.max(2,Math.round(leg/3))), shaft=leg-cuff;
+ html+=step(m.classic?6:5,"Holeň a pružný lem",length(leg)+" nad patou · "+m.n+" ok","<p>Po dokončení paty opět pleťte v kruhu. Na požadovanou výšku pokračujte hladce nebo vybraným vzorem. Jako jednoduchou variantu upleťte "+length(shaft)+" holeně a "+length(cuff)+" pružného lemu (např. 2 hladce, 2 obrace).</p><p>Výšku si hlídejte v centimetrech. Podle zvoleného vzorku je celá tato část přibližně "+m.legRows+" kol; pružný lem obvykle vychází odlišně.</p><p><strong>Uzavřete dostatečně pružně</strong>, aby ponožka prošla přes patu. Například pružným uzavřením s přidaným nahozením před každým okem; po uzavření vyzkoušejte roztažnost okraje.</p><p>Při omezeném množství příze rozdělte klubko předem na dvě stejné části, nebo pleťte obě ponožky současně, aby byly stejně dlouhé.</p>");
+ $("plan").innerHTML=html;
+}
+$("ply").addEventListener("change",function(){preset();render()});
+["st","rw"].forEach(function(k){$(k).addEventListener("input",render)});
+["custom","cast","heel","needle","extra"].forEach(function(k){$(k).addEventListener("change",render)});
+$("size").addEventListener("change",function(){resetLength();render()});
+["length","leg"].forEach(function(k){$(k).addEventListener("input",render)});
+function title(){return "Ponožky od špičky · EU "+sizes[Number($("size").value)]+" · "+$("ply").value+"ply"}
+function plain(){
+ var node=$("plan").cloneNode(true);node.querySelectorAll("details").forEach(function(e){e.open=true});node.querySelectorAll("a").forEach(function(e){e.append(" ("+e.href+")")});
+ var a=document.createElement("div");a.style.position="absolute";a.style.left="-9999px";a.append(node);root.appendChild(a);var p=node.innerText;a.remove();return title()+"\n"+$("summary").innerText+"\n"+$("gauge").innerText+"\n\n"+p;
+}
+$("copy").addEventListener("click",async function(){var txt=plain();try{await navigator.clipboard.writeText(txt);$("status").textContent="Návod zkopírován.";return}catch(e){}var a=document.createElement("textarea");a.value=txt;root.appendChild(a);a.select();try{if(!document.execCommand("copy"))throw Error();$("status").textContent="Návod zkopírován."}catch(e){$("status").textContent="Kopírování není podporováno; použijte tisk návodu."}a.remove()});
+$("print").addEventListener("click",function(){
+ var w=window.open("","_blank");if(!w){$("status").textContent="Pro tisk povolte otevření nového okna.";return}
+ var p=$("plan").cloneNode(true);p.querySelectorAll("details").forEach(function(e){e.remove()});
+ w.document.write('<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>'+x(title())+'</title><style>body{font:12pt/1.45 Arial,sans-serif;color:#333;max-width:850px;margin:24px auto;padding:0 16px}h1{font:normal 24pt Georgia}h3{margin:0;font-size:14pt}p{margin:7px 0}a{color:#333}small,.mk-step-sub{color:#555}.mk-kpis{display:flex;flex-wrap:wrap;gap:14px;padding:10px;border:1px solid #bbb}.mk-kpi strong{display:block;font-size:16pt}.mk-kpi span,.mk-kpi small{display:block;font-size:10pt}.mk-step{border-top:1px solid #aaa;margin-top:16px;padding-top:10px;break-inside:avoid}.mk-step-title{display:flex;gap:10px}.mk-num{font-weight:bold}.mk-note{padding:6px;border-left:2px solid #888}.mk-scale,.mk-legend{display:none}.mk-three{display:flex;gap:18px}.mk-three b{margin-right:5px}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #bbb;padding:6px;text-align:left}@page{margin:15mm}@media print{body{margin:0;padding:0}.mk-step{break-inside:auto}.mk-step-title{break-after:avoid}tr{break-inside:avoid}}</style></head><body><h1>'+x(title())+'</h1><p>'+x($("heel").selectedOptions[0].textContent)+' · '+x($("needle").selectedOptions[0].textContent)+'</p>'+$("gauge").innerHTML+$("summary").innerHTML+p.innerHTML+'<p>Mistr Klubíčko · Pletařský rádce</p></body></html>');w.document.close();w.focus();setTimeout(function(){w.print()},250);
+});
+render();
+})();
+</script>
+</div>
 
